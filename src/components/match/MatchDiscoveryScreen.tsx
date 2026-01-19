@@ -355,10 +355,22 @@ export const MatchDiscoveryScreen = () => {
                 ref={cardRef}
                 className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl bg-white touch-none cursor-grab active:cursor-grabbing select-none"
                 style={cardStyle}
-                onTouchStart={handleTouchStart}
+                onTouchStart={(e) => {
+                  // No iniciar drag si el clic es en un botón
+                  if ((e.target as HTMLElement).closest('button')) {
+                    return
+                  }
+                  handleTouchStart(e)
+                }}
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
-                onMouseDown={handleMouseDown}
+                onMouseDown={(e) => {
+                  // No iniciar drag si el clic es en un botón
+                  if ((e.target as HTMLElement).closest('button')) {
+                    return
+                  }
+                  handleMouseDown(e)
+                }}
                 onMouseMove={handleMouseMove}
                 onMouseUp={handleMouseUp}
                 onMouseLeave={handleEnd}
@@ -390,12 +402,23 @@ export const MatchDiscoveryScreen = () => {
                       </h2>
 
                       {/* Botones de acción - Al lado derecho del nombre */}
-                      <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                      <div 
+                        className="flex items-center gap-2 sm:gap-3 flex-shrink-0"
+                        onClick={(e) => e.stopPropagation()}
+                        onMouseDown={(e) => e.stopPropagation()}
+                        onTouchStart={(e) => e.stopPropagation()}
+                      >
                         {/* Botón Rechazar */}
                         <button
-                          onClick={(e) => handleReject(e)}
+                          onClick={(e) => {
+                            e.preventDefault()
+                            e.stopPropagation()
+                            handleReject(e)
+                          }}
+                          onMouseDown={(e) => e.stopPropagation()}
+                          onTouchStart={(e) => e.stopPropagation()}
                           disabled={isProcessing}
-                          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white flex items-center justify-center hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white flex items-center justify-center hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed z-10"
                           style={{ boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)' }}
                           aria-label="Rechazar"
                         >
@@ -417,9 +440,15 @@ export const MatchDiscoveryScreen = () => {
 
                         {/* Botón Like/Match - Acción principal */}
                         <button
-                          onClick={(e) => handleLike(e)}
+                          onClick={(e) => {
+                            e.preventDefault()
+                            e.stopPropagation()
+                            handleLike(e)
+                          }}
+                          onMouseDown={(e) => e.stopPropagation()}
+                          onTouchStart={(e) => e.stopPropagation()}
                           disabled={isProcessing}
-                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed z-10"
                           style={{ boxShadow: '0 3px 6px rgba(0, 0, 0, 0.15)' }}
                           aria-label="Match"
                         >
