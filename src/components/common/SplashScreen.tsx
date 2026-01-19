@@ -26,7 +26,7 @@ export const SplashScreen = ({ onComplete, duration = 2000 }: SplashScreenProps)
       className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-primary transition-opacity duration-300 ${
         isVisible ? 'opacity-100' : 'opacity-0'
       }`}
-      style={{ height: '100vh', height: '100dvh' }}
+      style={{ height: '100dvh' }}
     >
       {/* Logo */}
       <HimeneoLogo size="xl" />

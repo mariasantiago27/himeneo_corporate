@@ -4,7 +4,6 @@ import { useAuth } from '../../context/AuthContext'
 import { getMatches } from '../../services/firebase/matches'
 import { getUserChats, subscribeToUserChats } from '../../services/firebase/chats'
 import { getUserData } from '../../services/firebase/users'
-import { Match, Chat, User } from '../../types'
 
 interface ConnectionItem {
   id: string

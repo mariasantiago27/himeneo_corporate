@@ -7,7 +7,6 @@ import {
   where,
   getDocs,
   orderBy,
-  limit,
   Timestamp,
   addDoc,
   onSnapshot,

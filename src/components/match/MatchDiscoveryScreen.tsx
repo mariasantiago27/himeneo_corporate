@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { getUnseenUsers, getUserData, getAllCompatibleUsers } from '../../services/firebase/users'
+import { getUnseenUsers, getAllCompatibleUsers } from '../../services/firebase/users'
 import { createSwipe, getMatches } from '../../services/firebase/matches'
 import { createChat } from '../../services/firebase/chats'
 import { Match } from '../../types'
@@ -9,8 +9,6 @@ import { DEFAULT_WEDDING_ID } from '../../config/constants'
 import { User } from '../../types'
 import { EmptyMatchState } from './EmptyMatchState'
 import { MatchModal } from './MatchModal'
-import { collection, query, where, onSnapshot } from 'firebase/firestore'
-import { db } from '../../services/firebase/config'
 
 // Nombre de los novios - debe coincidir con LoginForm
 const COUPLE_NAMES = 'María & Juan'
